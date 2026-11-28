@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>পরীক্ষা ঘর – MCQ অনুশীলন</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FBF8F9;--card:#fff;--ink:#1F2433;--muted:#667085;--rose:#D9869B;--fill:#2C3140;--onfill:#fff;--ok:#1B8A5A;--bad:#C0392B;--line:#EBDDE2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#171A24;--card:#20242F;--ink:#ECEEF4;--muted:#9AA3B5;--rose:#C77A8F;--fill:#ECEEF4;--onfill:#171A24;--ok:#3DB880;--bad:#F07A6D;--line:#343A4A}}
+:root[data-theme="dark"]{--paper:#171A24;--card:#20242F;--ink:#ECEEF4;--muted:#9AA3B5;--rose:#C77A8F;--fill:#ECEEF4;--onfill:#171A24;--ok:#3DB880;--bad:#F07A6D;--line:#343A4A}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali","Kalpurush",system-ui,sans-serif;font-size:17px;line-height:1.6}
+main{max-width:600px;margin:0 auto;padding:20px 18px 48px}
+.brand{font-weight:700;font-size:18px;margin-bottom:28px}
+h1{font-size:30px;line-height:1.3;margin:0 0 8px}
+h2{font-size:22px;line-height:1.5;margin:6px 0 20px;font-weight:600}
+.sub{color:var(--muted);margin:0 0 24px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.subjects{display:grid;gap:12px}
+.subj{display:flex;justify-content:space-between;align-items:center;width:100%;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:19px;font-weight:600;text-align:left}
+.subj span{font-weight:400;font-size:15px;color:var(--muted)}
+.subj:hover{border-color:var(--rose)}
+.strip{display:flex;gap:8px;margin-bottom:16px}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--rose)}
+.dot.cur{border-color:var(--fill);border-width:3px}
+.dot.ok{background:var(--ok);border-color:var(--ok)}
+.dot.bad{background:var(--bad);border-color:var(--bad)}
+.meta{color:var(--muted);font-size:15px;margin:0}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-align:left;font-size:18px}
+.opt:not(:disabled):hover{border-color:var(--rose)}
+.opt:disabled{cursor:default}
+.bub{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--rose);display:grid;place-items:center;font-size:16px;font-weight:600;color:var(--muted);transition:background .15s}
+.opt.pick .bub{background:var(--fill);border-color:var(--fill);color:var(--onfill)}
+.opt.right .bub{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong .bub{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.right{border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad)}
+.fb{margin-top:18px;padding:14px 16px;border-left:4px solid var(--ok);background:var(--card);border-radius:0 12px 12px 0}
+.fb.bad{border-color:var(--bad)}
+.fb b{display:block;margin-bottom:2px}
+.fb p{margin:0;color:var(--muted)}
+.go,.ghost{margin-top:18px;padding:14px 22px;border-radius:12px;font-weight:600;font-size:18px;border:2px solid var(--fill)}
+.go{background:var(--fill);color:var(--onfill)}
+.ghost{background:transparent;margin-right:10px}
+.score{font-size:64px;font-weight:700;line-height:1.2;margin:8px 0}
+@media (prefers-reduced-motion:reduce){.bub{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="brand">পরীক্ষা ঘর</div>
+<div id="app"></div>
+</main>
+<script>
+const Q={
+"বাংলা":[
+{q:"বাংলা ভাষার প্রাচীনতম নিদর্শন কোনটি?",o:["চর্যাপদ","শ্রীকৃষ্ণকীর্তন","মেঘনাদবধ কাব্য","গীতাঞ্জলি"],a:0,e:"চর্যাপদ বাংলা ভাষার প্রাচীনতম নিদর্শন, যা বৌদ্ধ সহজিয়া সাধকদের রচিত পদ।"},
+{q:"‘সোনার তরী’ কাব্যের রচয়িতা কে?",o:["কাজী নজরুল ইসলাম","রবীন্দ্রনাথ ঠাকুর","জীবনানন্দ দাশ","মাইকেল মধুসূদন দত্ত"],a:1,e:"‘সোনার তরী’ রবীন্দ্রনাথ ঠাকুরের কাব্যগ্রন্থ।"},
+{q:"‘বিদ্রোহী’ কবিতাটি কার লেখা?",o:["সুকান্ত ভট্টাচার্য","শামসুর রাহমান","কাজী নজরুল ইসলাম","জসীমউদ্‌দীন"],a:2,e:"‘বিদ্রোহী’ কাজী নজরুল ইসলামের বিখ্যাত কবিতা।"}],
+"গণিত":[
+{q:"১৫-এর ২০% কত?",o:["২","৩","৪","৫"],a:1,e:"১৫ × ২০ ÷ ১০০ = ৩।"},
+{q:"ত্রিভুজের তিন কোণের সমষ্টি কত?",o:["৯০°","১২০°","১৮০°","৩৬০°"],a:2,e:"যেকোনো ত্রিভুজের তিন কোণের সমষ্টি ১৮০°।"},
+{q:"২⁵-এর মান কত?",o:["১০","১৬","২৫","৩২"],a:3,e:"২ × ২ × ২ × ২ × ২ = ৩২।"}],
+"সাধারণ জ্ঞান":[
+{q:"বাংলাদেশের জাতীয় ফুল কোনটি?",o:["গোলাপ","শাপলা","রজনীগন্ধা","শিউলি"],a:1,e:"শাপলা বাংলাদেশের জাতীয় ফুল।"},
+{q:"বাংলাদেশের স্বাধীনতা দিবস কোন তারিখে?",o:["১৬ ডিসেম্বর","২১ ফেব্রুয়ারি","২৬ মার্চ","১৭ এপ্রিল"],a:2,e:"২৬ মার্চ স্বাধীনতা দিবস। ১৬ ডিসেম্বর বিজয় দিবস।"},
+{q:"বিশ্বের দীর্ঘতম অবিচ্ছিন্ন প্রাকৃতিক সমুদ্রসৈকত বাংলাদেশের কোথায়?",o:["কুয়াকাটা","সেন্ট মার্টিন","কক্সবাজার","টেকনাফ"],a:2,e:"কক্সবাজার সমুদ্রসৈকত প্রায় ১২০ কিলোমিটার দীর্ঘ।"}],
+"English":[
+{q:"She ___ to school every day.",o:["go","goes","going","gone"],a:1,e:"He/She/It-এর সাথে Present Indefinite Tense-এ verb-এর শেষে s/es বসে, তাই goes।"},
+{q:"Choose the synonym of ‘happy’.",o:["Sad","Angry","Joyful","Tired"],a:2,e:"Happy-এর সমার্থক শব্দ Joyful। Sad বিপরীত অর্থ বোঝায়।"},
+{q:"What is the past tense of ‘write’?",o:["writed","wrote","written","writing"],a:1,e:"Write → wrote (Past) → written (Past Participle)।"}]};
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const L=["ক","খ","গ","ঘ"];
+const app=document.getElementById("app");
+let sub,i,ans,score;
+
+function home(){
+  app.innerHTML=`<h1>আজ কোন বিষয়ে অনুশীলন করবে?</h1>
+  <p class="sub">প্রতিটি উত্তরের পরেই সঠিক উত্তর ও ব্যাখ্যা দেখতে পাবে।</p>
+  <div class="subjects">${Object.keys(Q).map(s=>`<button class="subj" data-s="${s}">${s}<span>${bn(Q[s].length)}টি প্রশ্ন</span></button>`).join("")}</div>`;
+}
+function start(s){sub=s;i=0;ans=[];score=0;show();}
+function show(){
+  const qs=Q[sub],c=qs[i],done=ans[i]!==undefined;
+  const dots=qs.map((x,j)=>`<div class="dot ${ans[j]===undefined?(j===i?"cur":""):(ans[j]===x.a?"ok":"bad")}"></div>`).join("");
+  const opts=c.o.map((t,k)=>{
+    let cl="";
+    if(done){if(k===c.a)cl="right";else if(k===ans[i])cl="wrong";}
+    return `<button class="opt ${cl}" data-k="${k}" ${done?"disabled":""}><span class="bub">${L[k]}</span>${t}</button>`;
+  }).join("");
+  let fb="";
+  if(done){
+    const ok=ans[i]===c.a;
+    fb=`<div class="fb ${ok?"":"bad"}"><b>${ok?"সঠিক উত্তর!":"ভুল হয়েছে। সঠিক উত্তর: "+L[c.a]}</b><p>${c.e}</p></div>
+    <button class="go" id="next">${i<qs.length-1?"পরের প্রশ্ন":"ফলাফল দেখো"}</button>`;
+  }
+  app.innerHTML=`<div class="strip" aria-hidden="true">${dots}</div>
+  <p class="meta">${sub} · প্রশ্ন ${bn(i+1)}/${bn(qs.length)}</p>
+  <h2>${c.q}</h2><div class="opts">${opts}</div>${fb}`;
+}
+function result(){
+  const n=Q[sub].length,p=score/n;
+  const msg=p===1?"চমৎকার, সবগুলো সঠিক হয়েছে।":p>=0.6?"ভালো হয়েছে। ভুল প্রশ্নগুলো আবার দেখে নাও।":"আরেকবার চেষ্টা করলে আরও ভালো হবে।";
+  app.innerHTML=`<p class="meta">${sub}</p><div class="score">${bn(score)}/${bn(n)}</div><p class="sub">${msg}</p>
+  <button class="ghost" id="again">আবার চেষ্টা করো</button><button class="go" id="home">অন্য বিষয়</button>`;
+}
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.s)return start(b.dataset.s);
+  if(b.dataset.k!==undefined&&ans[i]===undefined){const k=+b.dataset.k;ans[i]=k;if(k===Q[sub][i].a)score++;return show();}
+  if(b.id==="next"){if(i<Q[sub].length-1){i++;show();}else result();}
+  if(b.id==="again")start(sub);
+  if(b.id==="home")home();
+});
+home();
+</script>
+</body>
+</html>
