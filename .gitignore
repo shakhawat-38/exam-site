@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+*.log
+.firebase/
+.DS_Store
+# সার্ভিস অ্যাকাউন্ট বা গোপন চাবি কখনো আপলোড করবেন না
+*-adminsdk-*.json
+serviceAccount*.json

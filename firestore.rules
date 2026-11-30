@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // ★ নিচের 'ADMIN_UID' বদলে আপনার অ্যাডমিন UID বসান (Authentication → Users ট্যাবে User UID কলাম)
+    function admin() {
+      return request.auth != null && request.auth.uid in ['ADMIN_UID'];
+    }
+    function me() { return request.auth != null; }
+
+    match /exams/{e} {
+      allow read: if admin() || resource.data.published == true;
+      allow write: if admin();
+      // সঠিক উত্তর: শুধু অ্যাডমিন, অথবা যে শিক্ষার্থী নিজের উত্তর জমা দিয়েছে
+      match /private/{k} {
+        allow read: if admin() || (me() &&
+          exists(/databases/$(db)/documents/submissions/$(e + '_' + request.auth.uid)));
+        allow write: if admin();
+      }
+    }
+    // পরীক্ষা শুরুর রেকর্ড (সার্ভারের সময় দিয়ে, একবারই তৈরি করা যায়)
+    match /attempts/{id} {
+      allow create: if me() && request.resource.data.uid == request.auth.uid
+        && id == request.resource.data.eid + '_' + request.auth.uid
+        && request.resource.data.startedAt == request.time
+        && request.time.toMillis() >= get(/databases/$(db)/documents/exams/$(request.resource.data.eid)).data.get('opens', 0)
+        && request.time.toMillis() <= get(/databases/$(db)/documents/exams/$(request.resource.data.eid)).data.get('closes', 99999999999999);
+      allow delete: if admin();
+      allow read: if admin() || (me() && resource.data.uid == request.auth.uid);
+    }
+    // সার্ভারের ঘড়ি জানার জন্য
+    match /clock/{u} {
+      allow create, update: if me() && u == request.auth.uid && request.resource.data.t == request.time;
+      allow read: if me() && u == request.auth.uid;
+    }
+    // এক রোলে একবারই পরীক্ষা
+    match /rolls/{id} {
+      allow create: if me();
+      allow read, delete: if admin();
+    }
+    // জমা: একবারই, সময়ের মধ্যে, আর পরিবর্তন করা যায় না
+    match /submissions/{id} {
+      allow create: if me() && request.resource.data.uid == request.auth.uid
+        && id == request.resource.data.eid + '_' + request.auth.uid
+        && request.time < get(/databases/$(db)/documents/attempts/$(id)).data.startedAt
+            + duration.value(get(/databases/$(db)/documents/exams/$(request.resource.data.eid)).data.mins, 'm')
+            + duration.value(90, 's');
+      allow read: if admin() || (me() && resource.data.uid == request.auth.uid);
+      allow delete: if admin();
+    }
+  }
+}

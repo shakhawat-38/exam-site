@@ -3,122 +3,259 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>পরীক্ষা ঘর – MCQ অনুশীলন</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>পরীক্ষা ঘর – অনলাইন এক্সাম</title>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#FBF8F9;--card:#fff;--ink:#1F2433;--muted:#667085;--rose:#D9869B;--fill:#2C3140;--onfill:#fff;--ok:#1B8A5A;--bad:#C0392B;--line:#EBDDE2;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#171A24;--card:#20242F;--ink:#ECEEF4;--muted:#9AA3B5;--rose:#C77A8F;--fill:#ECEEF4;--onfill:#171A24;--ok:#3DB880;--bad:#F07A6D;--line:#343A4A}}
-:root[data-theme="dark"]{--paper:#171A24;--card:#20242F;--ink:#ECEEF4;--muted:#9AA3B5;--rose:#C77A8F;--fill:#ECEEF4;--onfill:#171A24;--ok:#3DB880;--bad:#F07A6D;--line:#343A4A}
+:root{--paper:#FBF8F9;--card:#fff;--ink:#1F2433;--muted:#667085;--rose:#D9869B;--fill:#2C3140;--onfill:#fff;--ok:#1B8A5A;--bad:#C0392B;--line:#EBDDE2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#171A24;--card:#20242F;--ink:#ECEEF4;--muted:#9AA3B5;--rose:#C77A8F;--fill:#ECEEF4;--onfill:#171A24;--ok:#3DB880;--bad:#F07A6D;--line:#343A4A}}
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali","Kalpurush",system-ui,sans-serif;font-size:17px;line-height:1.6}
-main{max-width:600px;margin:0 auto;padding:20px 18px 48px}
-.brand{font-weight:700;font-size:18px;margin-bottom:28px}
-h1{font-size:30px;line-height:1.3;margin:0 0 8px}
-h2{font-size:22px;line-height:1.5;margin:6px 0 20px;font-weight:600}
-.sub{color:var(--muted);margin:0 0 24px}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
-.subjects{display:grid;gap:12px}
-.subj{display:flex;justify-content:space-between;align-items:center;width:100%;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:19px;font-weight:600;text-align:left}
-.subj span{font-weight:400;font-size:15px;color:var(--muted)}
-.subj:hover{border-color:var(--rose)}
-.strip{display:flex;gap:8px;margin-bottom:16px}
-.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--rose)}
-.dot.cur{border-color:var(--fill);border-width:3px}
-.dot.ok{background:var(--ok);border-color:var(--ok)}
-.dot.bad{background:var(--bad);border-color:var(--bad)}
-.meta{color:var(--muted);font-size:15px;margin:0}
-.opts{display:grid;gap:10px}
-.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-align:left;font-size:18px}
-.opt:not(:disabled):hover{border-color:var(--rose)}
-.opt:disabled{cursor:default}
-.bub{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--rose);display:grid;place-items:center;font-size:16px;font-weight:600;color:var(--muted);transition:background .15s}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;font-size:17px;line-height:1.6}
+main{max-width:640px;margin:0 auto;padding:20px 18px 48px}
+.brand{font-weight:700;font-size:18px;margin-bottom:24px}.brand a{color:inherit;text-decoration:none}
+h1{font-size:28px;line-height:1.3;margin:0 0 8px}h2{font-size:21px;line-height:1.5;margin:6px 0 14px;font-weight:600}
+.sub,.meta{color:var(--muted);margin:0 0 16px}.meta{font-size:15px;margin:0}.err{color:var(--bad);font-size:15px;min-height:24px}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+input,textarea{width:100%;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:6px 0 14px}
+textarea{min-height:240px;font-size:15px}label{font-weight:600;font-size:15px}
+.row{display:flex;gap:12px}.row>div{flex:1}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:10px 14px;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-align:left;font-size:18px}
+.bub{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--rose);display:grid;place-items:center;font-size:16px;font-weight:600;color:var(--muted)}
 .opt.pick .bub{background:var(--fill);border-color:var(--fill);color:var(--onfill)}
-.opt.right .bub{background:var(--ok);border-color:var(--ok);color:#fff}
-.opt.wrong .bub{background:var(--bad);border-color:var(--bad);color:#fff}
-.opt.right{border-color:var(--ok)}
-.opt.wrong{border-color:var(--bad)}
-.fb{margin-top:18px;padding:14px 16px;border-left:4px solid var(--ok);background:var(--card);border-radius:0 12px 12px 0}
-.fb.bad{border-color:var(--bad)}
-.fb b{display:block;margin-bottom:2px}
-.fb p{margin:0;color:var(--muted)}
-.go,.ghost{margin-top:18px;padding:14px 22px;border-radius:12px;font-weight:600;font-size:18px;border:2px solid var(--fill)}
-.go{background:var(--fill);color:var(--onfill)}
-.ghost{background:transparent;margin-right:10px}
-.score{font-size:64px;font-weight:700;line-height:1.2;margin:8px 0}
-@media (prefers-reduced-motion:reduce){.bub{transition:none}}
+.go,.ghost{margin-top:14px;padding:13px 22px;border-radius:12px;font-weight:600;font-size:17px;border:2px solid var(--fill)}
+.go{background:var(--fill);color:var(--onfill)}.ghost{background:transparent;margin-right:8px}
+.go:disabled{opacity:.5}
+.score{font-size:60px;font-weight:700;line-height:1.2;margin:6px 0}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding:10px 0;border-bottom:1px solid var(--line);font-weight:600;display:flex;justify-content:space-between}
+.qb{margin-top:24px}
+.warn{margin-top:16px;padding:12px 14px;border-left:4px solid var(--bad);background:var(--card);border-radius:0 12px 12px 0}
+.rv{padding:16px;margin-top:14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:12px}
+.rv.bad,.rv.skip{border-left-color:var(--bad)}.rv h3{font-size:18px;margin:4px 0 8px;font-weight:600}.rv p{margin:4px 0}
+.yr{color:var(--bad)}.cr{color:var(--ok);font-weight:600}.sol{color:var(--muted)}
+.ex{padding:14px;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.ex button{padding:6px 12px;margin:6px 6px 0 0;border:1px solid var(--line);border-radius:8px;background:transparent;font-size:14px}
+.lk{font-size:13px;word-break:break-all;color:var(--muted)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}td,th{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 </style>
 </head>
 <body>
-<main>
-<div class="brand">পরীক্ষা ঘর</div>
-<div id="app"></div>
-</main>
-<script>
-const Q={
-"বাংলা":[
-{q:"বাংলা ভাষার প্রাচীনতম নিদর্শন কোনটি?",o:["চর্যাপদ","শ্রীকৃষ্ণকীর্তন","মেঘনাদবধ কাব্য","গীতাঞ্জলি"],a:0,e:"চর্যাপদ বাংলা ভাষার প্রাচীনতম নিদর্শন, যা বৌদ্ধ সহজিয়া সাধকদের রচিত পদ।"},
-{q:"‘সোনার তরী’ কাব্যের রচয়িতা কে?",o:["কাজী নজরুল ইসলাম","রবীন্দ্রনাথ ঠাকুর","জীবনানন্দ দাশ","মাইকেল মধুসূদন দত্ত"],a:1,e:"‘সোনার তরী’ রবীন্দ্রনাথ ঠাকুরের কাব্যগ্রন্থ।"},
-{q:"‘বিদ্রোহী’ কবিতাটি কার লেখা?",o:["সুকান্ত ভট্টাচার্য","শামসুর রাহমান","কাজী নজরুল ইসলাম","জসীমউদ্‌দীন"],a:2,e:"‘বিদ্রোহী’ কাজী নজরুল ইসলামের বিখ্যাত কবিতা।"}],
-"গণিত":[
-{q:"১৫-এর ২০% কত?",o:["২","৩","৪","৫"],a:1,e:"১৫ × ২০ ÷ ১০০ = ৩।"},
-{q:"ত্রিভুজের তিন কোণের সমষ্টি কত?",o:["৯০°","১২০°","১৮০°","৩৬০°"],a:2,e:"যেকোনো ত্রিভুজের তিন কোণের সমষ্টি ১৮০°।"},
-{q:"২⁵-এর মান কত?",o:["১০","১৬","২৫","৩২"],a:3,e:"২ × ২ × ২ × ২ × ২ = ৩২।"}],
-"সাধারণ জ্ঞান":[
-{q:"বাংলাদেশের জাতীয় ফুল কোনটি?",o:["গোলাপ","শাপলা","রজনীগন্ধা","শিউলি"],a:1,e:"শাপলা বাংলাদেশের জাতীয় ফুল।"},
-{q:"বাংলাদেশের স্বাধীনতা দিবস কোন তারিখে?",o:["১৬ ডিসেম্বর","২১ ফেব্রুয়ারি","২৬ মার্চ","১৭ এপ্রিল"],a:2,e:"২৬ মার্চ স্বাধীনতা দিবস। ১৬ ডিসেম্বর বিজয় দিবস।"},
-{q:"বিশ্বের দীর্ঘতম অবিচ্ছিন্ন প্রাকৃতিক সমুদ্রসৈকত বাংলাদেশের কোথায়?",o:["কুয়াকাটা","সেন্ট মার্টিন","কক্সবাজার","টেকনাফ"],a:2,e:"কক্সবাজার সমুদ্রসৈকত প্রায় ১২০ কিলোমিটার দীর্ঘ।"}],
-"English":[
-{q:"She ___ to school every day.",o:["go","goes","going","gone"],a:1,e:"He/She/It-এর সাথে Present Indefinite Tense-এ verb-এর শেষে s/es বসে, তাই goes।"},
-{q:"Choose the synonym of ‘happy’.",o:["Sad","Angry","Joyful","Tired"],a:2,e:"Happy-এর সমার্থক শব্দ Joyful। Sad বিপরীত অর্থ বোঝায়।"},
-{q:"What is the past tense of ‘write’?",o:["writed","wrote","written","writing"],a:1,e:"Write → wrote (Past) → written (Past Participle)।"}]};
-const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
-const L=["ক","খ","গ","ঘ"];
-const app=document.getElementById("app");
-let sub,i,ans,score;
+<main><div class="brand"><a href="#">পরীক্ষা ঘর</a></div><div id="app"></div></main>
+<script type="module">
+/* Firebase কনফিগ config.js ফাইলে বসান */
+import {CFG} from "./config.js";
 
-function home(){
-  app.innerHTML=`<h1>আজ কোন বিষয়ে অনুশীলন করবে?</h1>
-  <p class="sub">প্রতিটি উত্তরের পরেই সঠিক উত্তর ও ব্যাখ্যা দেখতে পাবে।</p>
-  <div class="subjects">${Object.keys(Q).map(s=>`<button class="subj" data-s="${s}">${s}<span>${bn(Q[s].length)}টি প্রশ্ন</span></button>`).join("")}</div>`;
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInAnonymously,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,getDocs,setDoc,updateDoc,deleteDoc,collection,query,where,writeBatch,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const app=document.getElementById("app");
+const L=["ক","খ","গ","ঘ"];
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const msg=(t,s="")=>app.innerHTML=`<h1>${t}</h1><p class="sub">${s}</p>`;
+const base=()=>location.href.split("#")[0];
+if(!CFG.apiKey){msg("সেটআপ বাকি আছে","index.html ফাইলের শুরুতে Firebase কনফিগ (CFG) বসাতে হবে।")}
+const fb=CFG.apiKey?initializeApp(CFG):null;
+const auth=fb&&getAuth(fb),db=fb&&getFirestore(fb);
+let user=null;
+const authReady=fb?new Promise(r=>onAuthStateChanged(auth,u=>{user=u;r(u)})):new Promise(()=>{});
+async function ensureUser(){await authReady;if(!auth.currentUser)await signInAnonymously(auth);return auth.currentUser}
+
+let ex,st,loc,aid,endAt,timer,warned=false,uidNow,skew=0,sending=false;
+async function sync(){try{const r=doc(db,"clock",uidNow);await setDoc(r,{t:serverTimestamp()});skew=(await getDoc(r)).data().t.toMillis()-Date.now()}catch(e){}}
+
+/* ================= শিক্ষার্থী ================= */
+function home(){clearInterval(timer);msg("অনলাইন পরীক্ষা","শিক্ষক যে লিঙ্ক দিয়েছেন সেটি খুলে পরীক্ষা দাও।")}
+async function student(id){
+  clearInterval(timer);timer=0;sending=false;loc=null;msg("লোড হচ্ছে…");
+  try{
+    const u=await ensureUser();uidNow=u.uid;await sync();
+    const ed=await getDoc(doc(db,"exams",id));
+    if(!ed.exists())return msg("পরীক্ষা পাওয়া যায়নি","লিঙ্কটি ঠিক আছে কিনা দেখো।");
+    ex={id,...ed.data()};aid=id+"_"+u.uid;
+    const at=await getDoc(doc(db,"attempts",aid));
+    if(at.exists()){
+      st=at.data();
+      const sb=await getDoc(doc(db,"submissions",aid));
+      return sb.exists()?showResult(sb.data()):run();
+    }
+    intro();
+  }catch(e){e.code==="permission-denied"?msg("পরীক্ষাটি এখন বন্ধ আছে","শিক্ষকের সাথে যোগাযোগ করো।"):msg("লোড করা যায়নি","ইন্টারনেট দেখে পেজ রিফ্রেশ করো।")}
 }
-function start(s){sub=s;i=0;ans=[];score=0;show();}
-function show(){
-  const qs=Q[sub],c=qs[i],done=ans[i]!==undefined;
-  const dots=qs.map((x,j)=>`<div class="dot ${ans[j]===undefined?(j===i?"cur":""):(ans[j]===x.a?"ok":"bad")}"></div>`).join("");
-  const opts=c.o.map((t,k)=>{
-    let cl="";
-    if(done){if(k===c.a)cl="right";else if(k===ans[i])cl="wrong";}
-    return `<button class="opt ${cl}" data-k="${k}" ${done?"disabled":""}><span class="bub">${L[k]}</span>${t}</button>`;
-  }).join("");
-  let fb="";
-  if(done){
-    const ok=ans[i]===c.a;
-    fb=`<div class="fb ${ok?"":"bad"}"><b>${ok?"সঠিক উত্তর!":"ভুল হয়েছে। সঠিক উত্তর: "+L[c.a]}</b><p>${c.e}</p></div>
-    <button class="go" id="next">${i<qs.length-1?"পরের প্রশ্ন":"ফলাফল দেখো"}</button>`;
+function intro(){
+  const n=Date.now()+skew;
+  if(ex.opens&&n<ex.opens)return msg(esc(ex.title),"পরীক্ষা শুরু হবে "+new Date(ex.opens).toLocaleString("bn-BD"));
+  if(ex.closes&&n>ex.closes)return msg(esc(ex.title),"এই পরীক্ষার সময় শেষ হয়ে গেছে।");
+  app.innerHTML=`<h1>${esc(ex.title)}</h1><p class="sub">${bn(ex.qs.length)}টি প্রশ্ন · ${bn(ex.mins)} মিনিট · প্রতিটি ১ নম্বর${ex.neg?` · ভুল উত্তরে ${bn(ex.neg)} কাটা`:""}<br>শুরু করলে সময় চলতে থাকবে এবং একবারই পরীক্ষা দেওয়া যাবে।</p>
+  <label>তোমার নাম</label><input id="nm" autocomplete="name"><label>রোল / মোবাইল নম্বর</label><input id="rl">
+  <div class="err" id="er"></div><button class="go" id="st">পরীক্ষা শুরু করো</button>`;
+}
+async function begin(){
+  const name=document.getElementById("nm").value.trim(),roll=document.getElementById("rl").value.trim().toLowerCase().replace(/[\/\s]/g,"");
+  const er=document.getElementById("er");
+  if(!name||!roll){er.textContent="নাম ও রোল দিতে হবে।";return}
+  const b=document.getElementById("st");b.disabled=true;
+  try{localStorage.removeItem(lkey())}catch(e){}
+  try{
+    const w=writeBatch(db);
+    w.set(doc(db,"attempts",aid),{eid:ex.id,uid:uidNow,name,roll,startedAt:serverTimestamp()});
+    w.set(doc(db,"rolls",ex.id+"_"+roll),{uid:uidNow});
+    await w.commit();
+    st=(await getDoc(doc(db,"attempts",aid))).data();run();
+  }catch(e){b.disabled=false;er.textContent="শুরু করা যায়নি। এই রোল দিয়ে আগেই পরীক্ষা দেওয়া হয়েছে, পরীক্ষার সময় নয়, অথবা ইন্টারনেট সমস্যা।"}
+}
+const lkey=()=>"ex_"+aid;
+const persist=()=>{try{localStorage.setItem(lkey(),JSON.stringify(loc))}catch(e){}};
+async function run(){
+  await sync();
+  endAt=st.startedAt.toMillis()+ex.mins*60000;warned=false;
+  try{loc=JSON.parse(localStorage.getItem(lkey()))}catch(e){}
+  if(!loc||!loc.ord||loc.ord.length!==ex.qs.length){
+    loc={ans:{},tabs:0,ord:shuf(ex.qs.map((_,i)=>i)),pm:{}};
+    ex.qs.forEach((_,i)=>loc.pm[i]=shuf([0,1,2,3]));persist();
   }
-  app.innerHTML=`<div class="strip" aria-hidden="true">${dots}</div>
-  <p class="meta">${sub} · প্রশ্ন ${bn(i+1)}/${bn(qs.length)}</p>
-  <h2>${c.q}</h2><div class="opts">${opts}</div>${fb}`;
+  app.innerHTML=`<div class="bar"><span id="cnt"></span><span id="tm"></span></div>`+
+  loc.ord.map((qi,p)=>{const c=ex.qs[qi];return `<section class="qb"><p class="meta">প্রশ্ন ${bn(p+1)}</p><h2>${esc(c.q)}</h2>${loc.pm[qi].map((oi,k)=>`<button class="opt ${loc.ans[qi]===oi?"pick":""}" data-q="${qi}" data-o="${oi}"><span class="bub">${L[k]}</span>${esc(c.o[oi])}</button>`).join("")}</section>`}).join("")+
+  `<div id="wn"></div><div class="err" id="se"></div><button class="go" id="sb">জমা দাও</button>`;
+  tick();timer=setInterval(tick,1000);window.scrollTo(0,0);
 }
-function result(){
-  const n=Q[sub].length,p=score/n;
-  const msg=p===1?"চমৎকার, সবগুলো সঠিক হয়েছে।":p>=0.6?"ভালো হয়েছে। ভুল প্রশ্নগুলো আবার দেখে নাও।":"আরেকবার চেষ্টা করলে আরও ভালো হবে।";
-  app.innerHTML=`<p class="meta">${sub}</p><div class="score">${bn(score)}/${bn(n)}</div><p class="sub">${msg}</p>
-  <button class="ghost" id="again">আবার চেষ্টা করো</button><button class="go" id="home">অন্য বিষয়</button>`;
+function tick(){
+  const d=Object.keys(loc.ans).length,s=Math.max(0,Math.round((endAt-Date.now()-skew)/1000));
+  document.getElementById("cnt").textContent=`${bn(d)}/${bn(ex.qs.length)} উত্তর`;
+  document.getElementById("tm").textContent=`${bn(Math.floor(s/60))}:${bn(String(s%60).padStart(2,"0"))}`;
+  if(s<=0)submit();
 }
-app.addEventListener("click",e=>{
-  const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.s)return start(b.dataset.s);
-  if(b.dataset.k!==undefined&&ans[i]===undefined){const k=+b.dataset.k;ans[i]=k;if(k===Q[sub][i].a)score++;return show();}
-  if(b.id==="next"){if(i<Q[sub].length-1){i++;show();}else result();}
-  if(b.id==="again")start(sub);
-  if(b.id==="home")home();
+async function submit(){
+  if(sending)return;sending=true;clearInterval(timer);
+  const b=document.getElementById("sb");if(b)b.disabled=true;
+  const a=ex.qs.map((_,i)=>loc.ans[i]??-1);
+  try{
+    await setDoc(doc(db,"submissions",aid),{eid:ex.id,uid:uidNow,name:st.name,roll:st.roll,ans:a,tabs:loc.tabs||0,at:serverTimestamp()});
+    try{localStorage.removeItem(lkey())}catch(e){}
+    showResult((await getDoc(doc(db,"submissions",aid))).data());
+  }catch(e){
+    sending=false;if(b)b.disabled=false;
+    document.getElementById("se").textContent="জমা হয়নি। ইন্টারনেট ঠিক আছে কিনা দেখে আবার 'জমা দাও' চাপো। (সময় শেষের ১.৫ মিনিটের বেশি হয়ে গেলে জমা নেওয়া হয় না)";
+  }
+}
+function mark(a,key,neg){let r=0,w=0,s=0;a.forEach((v,j)=>{if(v<0)s++;else if(v===key.a[j])r++;else w++});return{r,w,s,m:Math.max(0,Math.round((r-w*neg)*100)/100)}}
+async function showResult(sb){
+  clearInterval(timer);let key;
+  try{key=(await getDoc(doc(db,"exams",ex.id,"private","key"))).data()}catch(e){}
+  if(!key)return app.innerHTML=`<h1>উত্তর জমা হয়েছে</h1><p class="sub">তোমার উত্তর সফলভাবে জমা হয়েছে। ফলাফল পরে জানানো হবে।</p>`;
+  const k=mark(sb.ans,key,ex.neg||0);
+  const items=ex.qs.map((c,j)=>{
+    const v=sb.ans[j],ok=v===key.a[j],stt=v<0?"skip":ok?"ok":"bad";
+    return `<article class="rv ${stt}"><p class="meta">প্রশ্ন ${bn(j+1)} · ${{ok:"সঠিক",bad:"ভুল",skip:"উত্তর দেওয়া হয়নি"}[stt]}</p><h3>${esc(c.q)}</h3>${stt==="bad"?`<p class="yr">তোমার উত্তর: ${esc(c.o[v])}</p>`:""}<p class="cr">সঠিক উত্তর: ${esc(c.o[key.a[j]])}</p>${key.e[j]?`<p class="sol">সমাধান: ${esc(key.e[j])}</p>`:""}</article>`}).join("");
+  app.innerHTML=`<p class="meta">${esc(ex.title)} · ${esc(sb.name)}</p><div class="score">${bn(k.m)}/${bn(ex.qs.length)}</div>
+  <p class="sub">সঠিক ${bn(k.r)} · ভুল ${bn(k.w)} · বাদ ${bn(k.s)}</p>${items}`;
+  window.scrollTo(0,0);
+}
+addEventListener("beforeunload",e=>{if(timer&&!sending){e.preventDefault();e.returnValue=""}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&loc&&timer&&!sending){loc.tabs=(loc.tabs||0)+1;persist()}});
+
+/* ================= অ্যাডমিন ================= */
+function parse(t){
+  return t.trim().split(/\n\s*\n/).map((b,i)=>{
+    const l=b.split("\n").map(s=>s.trim()).filter(Boolean);
+    const q=l[0].replace(/^[\d০-৯]+[.)।]\s*/,"");const o=[];let a=-1,e="",m;
+    l.slice(1).forEach(s=>{
+      if(m=s.match(/^([কখগঘ])[)\.]\s*(.+)/))o.push(m[2]);
+      else if(m=s.match(/^উত্তর\s*[:：]\s*([কখগঘ])/))a="কখগঘ".indexOf(m[1]);
+      else if(m=s.match(/^ব্যাখ্যা\s*[:：]\s*(.+)/))e=m[1];
+    });
+    if(o.length!==4||a<0)throw new Error("প্রশ্ন "+(i+1)+": ৪টি অপশন (ক খ গ ঘ) ও 'উত্তর: ক' লাগবে");
+    return{q,o,a,e};
+  });
+}
+async function admin(){
+  clearInterval(timer);msg("লোড হচ্ছে…");
+  await authReady;
+  if(!auth.currentUser||auth.currentUser.isAnonymous){
+    app.innerHTML=`<h1>অ্যাডমিন লগইন</h1><label>ইমেইল</label><input id="em" type="email"><label>পাসওয়ার্ড</label><input id="pw" type="password"><div class="err" id="le"></div><button class="go" id="li">লগইন</button>`;return;
+  }
+  let snap;
+  try{snap=await getDocs(collection(db,"exams"))}catch(e){return msg("অনুমতি নেই","এই ইমেইল অ্যাডমিন হিসেবে firestore.rules-এ যোগ করা নেই।")}
+  const list=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.created?.seconds||0)-(a.created?.seconds||0));
+  app.innerHTML=`<h1>অ্যাডমিন প্যানেল</h1><button class="ghost" id="lo">লগআউট</button><h2 style="margin-top:20px">নতুন পরীক্ষা</h2>
+  <label>পরীক্ষার নাম</label><input id="t"><div class="row"><div><label>সময় (মিনিট)</label><input id="m" type="number" value="30"></div><div><label>ভুলে নম্বর কাটা</label><input id="g" type="number" step="0.25" value="0.5"></div></div>
+  <div class="row"><div><label>শুরু (ঐচ্ছিক)</label><input id="op" type="datetime-local"></div><div><label>শেষ (ঐচ্ছিক)</label><input id="cl" type="datetime-local"></div></div>
+  <label>প্রশ্নসমূহ</label><textarea id="qt" placeholder="১২ ও ১৮ এর ল.সা.গু কত?&#10;ক) ৩৬&#10;খ) ২৪&#10;গ) ৪৮&#10;ঘ) ৭২&#10;উত্তর: ক&#10;ব্যাখ্যা: ১২=২²×৩, ১৮=২×৩²&#10;&#10;(প্রতি প্রশ্নের মাঝে একটি ফাঁকা লাইন)"></textarea>
+  <div class="err" id="ae"></div><button class="go" id="add">পরীক্ষা তৈরি করো</button>
+  <h2 style="margin-top:32px">সব পরীক্ষা</h2>`+
+  (list.length?list.map(e=>`<div class="ex"><b>${esc(e.title)}</b> <span class="meta">· ${bn(e.qs.length)}টি প্রশ্ন · ${e.published?"চালু":"বন্ধ"}</span><div class="lk">${esc(base()+"#e="+e.id)}</div>
+  <button data-cp="${e.id}">লিঙ্ক কপি</button><button data-rs="${e.id}">ফলাফল</button><button data-tg="${e.id}" data-p="${e.published?1:0}">${e.published?"বন্ধ করো":"চালু করো"}</button><button data-dl="${e.id}">মুছো</button><div id="r-${e.id}"></div></div>`).join(""):`<p class="sub">কোনো পরীক্ষা নেই।</p>`);
+}
+async function results(id){
+  const box=document.getElementById("r-"+id);box.textContent="লোড হচ্ছে…";
+  try{
+    const q=(c)=>getDocs(query(collection(db,c),where("eid","==",id)));
+    const [ed,kd,ss,as]=await Promise.all([getDoc(doc(db,"exams",id)),getDoc(doc(db,"exams",id,"private","key")),q("submissions"),q("attempts")]);
+    const neg=ed.data().neg||0,key=kd.data(),sm={};
+    ss.docs.forEach(d=>sm[d.data().uid]=d.data());
+    const rows=as.docs.map(d=>{const a=d.data(),x=sm[a.uid];return{...a,done:!!x,tabs:x?x.tabs||0:0,...(x?mark(x.ans,key,neg):{m:-1,r:0,w:0,s:0})}}).sort((a,b)=>b.m-a.m);
+    if(!rows.length){box.textContent="এখনো কেউ শুরু করেনি।";return}
+    box.innerHTML=`<div class="tw"><table><tr><th>#</th><th>নাম</th><th>রোল</th><th>নম্বর</th><th>ঠিক/ভুল</th><th>ট্যাব ছাড়া</th><th></th></tr>${rows.map((r,i)=>`<tr><td>${bn(i+1)}</td><td>${esc(r.name)}</td><td>${esc(r.roll)}</td><td>${r.done?bn(r.m):"চলছে"}</td><td>${r.done?bn(r.r)+"/"+bn(r.w):"-"}</td><td>${bn(r.tabs)}</td><td><button data-rt="1" data-e="${id}" data-u="${esc(r.uid)}" data-l="${esc(r.roll)}">রিসেট</button></td></tr>`).join("")}</table></div><button data-csv="${id}">CSV ডাউনলোড</button>`;
+    box._csv=[["Rank","Name","Roll","Status","Marks","Right","Wrong","Skipped","TabLeaves"],...rows.map((r,i)=>[i+1,r.name,r.roll,r.done?"submitted":"running",r.done?r.m:"",r.r,r.w,r.s,r.tabs])];
+  }catch(e){box.textContent="ফলাফল লোড করা যায়নি।"}
+}
+
+/* ================= ইভেন্ট ================= */
+app.addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(b.id==="st")return begin();
+  if(d.o!==undefined){
+    loc.ans[+d.q]=+d.o;persist();
+    b.parentNode.querySelectorAll(".opt").forEach(x=>x.classList.toggle("pick",x===b));
+    warned=false;document.getElementById("wn").innerHTML="";document.getElementById("sb").textContent="জমা দাও";return tick();
+  }
+  if(b.id==="sb"){
+    const un=ex.qs.length-Object.keys(loc.ans).length;
+    if(un&&!warned){warned=true;b.textContent="তবুও জমা দাও";document.getElementById("wn").innerHTML=`<div class="warn">${bn(un)}টি প্রশ্নের উত্তর দেওয়া হয়নি।</div>`;return}
+    return submit();
+  }
+  if(b.id==="li"){
+    try{await signInWithEmailAndPassword(auth,document.getElementById("em").value.trim(),document.getElementById("pw").value);admin()}
+    catch(x){document.getElementById("le").textContent="ইমেইল বা পাসওয়ার্ড ভুল।"}return;
+  }
+  if(b.id==="lo"){await signOut(auth);return admin()}
+  if(b.id==="add"){
+    const err=document.getElementById("ae"),t=document.getElementById("t").value.trim();
+    try{
+      if(!t)throw new Error("পরীক্ষার নাম দাও");
+      const dt=i=>{const v=document.getElementById(i).value;return v?new Date(v).getTime():0};
+      const q=parse(document.getElementById("qt").value),id=Math.random().toString(36).slice(2,8);
+      const w=writeBatch(db);
+      w.set(doc(db,"exams",id),{title:t,mins:Math.max(1,Math.round(+document.getElementById("m").value||30)),neg:+document.getElementById("g").value||0,...(dt("op")?{opens:dt("op")}:{}),...(dt("cl")?{closes:dt("cl")}:{}),published:true,created:serverTimestamp(),qs:q.map(x=>({q:x.q,o:x.o}))});
+      w.set(doc(db,"exams",id,"private","key"),{a:q.map(x=>x.a),e:q.map(x=>x.e)});
+      err.textContent="সেভ হচ্ছে…";await w.commit();admin();
+    }catch(x){err.textContent=x.message||"সেভ করা যায়নি"}
+    return;
+  }
+  if(d.cp){const u=base()+"#e="+d.cp;try{await navigator.clipboard.writeText(u);b.textContent="কপি হয়েছে"}catch(x){b.textContent="ওপরের লিঙ্ক কপি করো"}return}
+  if(d.rs)return results(d.rs);
+  if(d.rt&&confirm("এই শিক্ষার্থীর পরীক্ষা মুছে আবার দেওয়ার সুযোগ দেবে?")){
+    const w=writeBatch(db),a=d.e+"_"+d.u;
+    w.delete(doc(db,"attempts",a));w.delete(doc(db,"submissions",a));w.delete(doc(db,"rolls",d.e+"_"+d.l));
+    await w.commit();return results(d.e);
+  }
+  if(d.csv){
+    const rows=document.getElementById("r-"+d.csv)._csv;
+    const t="\ufeff"+rows.map(r=>r.map(c=>{c=String(c);if(/^[=+\-@]/.test(c))c="'"+c;return `"${c.replace(/"/g,'""')}"`}).join(",")).join("\n");
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="results.csv";a.click();return;
+  }
+  if(d.tg){await updateDoc(doc(db,"exams",d.tg),{published:d.p!=="1"});return admin()}
+  if(d.dl&&confirm("এই পরীক্ষা ও এর লিঙ্ক মুছে ফেলবে? (জমা পড়া ফলাফল থেকে যাবে)")){
+    await deleteDoc(doc(db,"exams",d.dl,"private","key"));await deleteDoc(doc(db,"exams",d.dl));admin();
+  }
 });
-home();
+function route(){
+  if(!fb)return;
+  const h=location.hash.slice(1);
+  if(h==="admin")admin();else if(h.startsWith("e="))student(h.slice(2));else home();
+}
+addEventListener("hashchange",route);route();
 </script>
 </body>
 </html>
